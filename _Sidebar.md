@@ -2,7 +2,7 @@
 **Getting Started**
 
 * [[Building]]
-* [[Application Development]]
+* [[Developing an Application]]
 
 **Using**
 * [[Models]]
