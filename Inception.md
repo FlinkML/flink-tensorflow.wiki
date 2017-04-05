@@ -1,4 +1,6 @@
-# Inception
+> [Wiki](Home) ▸ **Inception**
+
+## Purpose
 
 ## Running
 1. Download the inception5h model.
