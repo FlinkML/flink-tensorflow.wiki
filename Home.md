@@ -2,6 +2,8 @@
 
 Welcome!  **flink-tensorflow** (FTF) is an open-source library for machine intelligence in Apache Flink, using TensorFlow for numerical computation within a Flink program.  A TensorFlow model becomes a function that you can use to transform a stream.  This can be combined with Flink connectors and other Flink libraries, to produce **scalable, stateful, intelligent stream processing applications**. 
 
+The **flink-tensorflow** library is intended for use with the Flink Scala API.
+
 Note: **flink-tensorflow** doesn't provide a way to run ordinary TensorFlow programs unaltered.  It provides a way for Flink programs to leverage the TensorFlow library while retaining the full power of Flink.
 
 ## Getting Started
@@ -36,8 +38,18 @@ A model consists of a graph definition, stored variable data (such as pre-traine
 
 See the [[Models]] section for more information.
 
-### Dealing with Tensors
-(TODO)
+### Using a Model
+With a model defined as described above, you can now use the model in a Flink transformation function.  There's two aspects:
 
-### Stateful Models
-(TODO)
+1. Integrating the model into the function lifecycle.  Flink functions participate in lifecycle events using the `RichFunction` interface.  The model must likewise participate.  For this purpose, the library provides abstract function classes, and alternatively a mix-in trait called `ModelAwareFunction`.
+
+2. Processing input records using the functions exposed by the model.  Convert your input records to tensor(s), apply the model function, and then convert the output tensors to output records. 
+
+### Managing Tensors
+Most interactions with TensorFlow involve the use of _tensors_, which are multi-dimensional arrays stored in off-heap memory allocated by TensorFlow's native engine.   Tensors aren't garbage-collected by Java and must be closed after use.
+
+#### ARM
+To simplify the safe use of tensors, **flink-tensorflow** relies on the [Scala Automatic Resource Management (ARM) library](https://github.com/jsuereth/scala-arm).  The library provides type classes to treat tensors as ARM _managed resources_.  The invocation of a model function produces a resource container containing output tensors.   You can use an imperative or monadic style to convert tensor data to output records.
+
+#### TensorValue
+To use a tensor as the data type of a Flink data stream, wrap the tensor in a `TensorValue` object.   `TensorValue` instances are on-heap, serializable objects.
