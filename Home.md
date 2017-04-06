@@ -2,7 +2,7 @@
 
 Welcome!  **flink-tensorflow** is an open-source library for machine intelligence in Apache Flink, using TensorFlow for numerical computation within a Flink program.  A TensorFlow model becomes a function that you can use to transform a stream.  This can be combined with Flink connectors and other Flink libraries, to produce **scalable, stateful, intelligent stream processing applications**. 
 
-(TODO) Non-goal: support for unaltered TF programs
+Note: **flink-tensorflow** doesn't provide a way to run ordinary TensorFlow programs unaltered.  It provides a way for Flink programs to leverage the TensorFlow library while retaining the full power of Flink.
 
 ## Getting Started
  - See the [[Building]] section to build the **flink-tensorflow** library
