@@ -9,6 +9,7 @@ Note: **flink-tensorflow** doesn't provide a way to run ordinary TensorFlow prog
 ## Getting Started
  - See the [[Building]] section to build the **flink-tensorflow** library
  - See the [[Developing an Application]] section to package your Flink application with the TensorFlow dependencies.
+ - See the various example programs, e.g. [[Johnny]] which demonstrates the use of a well-known image-labeling model called 'Inception' to identify a time-based sequence of images.
 
 The below sections cover the key concepts of the library.   
 
