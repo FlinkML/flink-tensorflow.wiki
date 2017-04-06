@@ -53,4 +53,4 @@ Most interactions with TensorFlow involve the use of _tensors_, which are multi-
 To simplify the safe use of tensors, **flink-tensorflow** relies on the [Scala Automatic Resource Management (ARM) library](https://github.com/jsuereth/scala-arm).  The library provides type classes to treat tensors as ARM _managed resources_.  The invocation of a model function produces a resource container containing output tensors.   You can use an imperative or monadic style to convert tensor data to output records.
 
 #### TensorValue
-To use a tensor as the data type of a Flink data stream, wrap the tensor in a `TensorValue` object.   `TensorValue` instances are on-heap, serializable objects.
+To use a tensor as the data type of a Flink data stream, wrap the tensor in a `TensorValue` object.   `TensorValue` instances are on-heap, serializable objects that may be converted to/from tensors. 
