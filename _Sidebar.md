@@ -10,4 +10,4 @@
 
 **Examples**
 * [[Inception]]
-* [["Johnny" CEP]]
+* [["Johnny" (CEP)]]
