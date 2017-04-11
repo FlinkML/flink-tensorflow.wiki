@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ **Johnny (CEP)**
+
 ## Introduction
 The Johnny demo simulates a security system that relies on an image-based access code.  The idea is that an input stream
 is monitored for images; if a specific series of images is seen in quick succession, access is granted.  The idea came
