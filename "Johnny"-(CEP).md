@@ -27,7 +27,11 @@ $ unzip inception5h.zip
 
 Next, run the example in a Flink cluster.
 ```
-$ flink run -c org.apache.flink.contrib.tensorflow.examples.inception.Johnny flink-tensorflow-examples/target/flink-tensorflow-examples_2.11-0.1-SNAPSHOT.jar /path/to/inception5h /path/to/photos
+$ flink run -c \
+  org.apache.flink.contrib.tensorflow.examples.inception.Johnny \
+  flink-tensorflow-examples/target/flink-tensorflow-examples_2.11-0.1-SNAPSHOT.jar \
+  /path/to/inception5h \
+  /path/to/photos
 ```
 
 Finally, browse to the 'stdout' from the TaskManager(s) in your Flink cluster to find the program output.
