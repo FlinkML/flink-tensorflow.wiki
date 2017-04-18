@@ -6,6 +6,9 @@ The **flink-tensorflow** library is intended for use with the Flink Scala API.
 
 Note: **flink-tensorflow** doesn't provide a way to run ordinary TensorFlow programs unaltered.  It provides a way for Flink programs to leverage the TensorFlow library while retaining the full power of Flink.
 
+More information:
+- [Introductory talk from Flink Forward 2017](https://youtu.be/Rk8BEH2EHag)
+
 ## Getting Started
  - See the [[Building]] section to build the **flink-tensorflow** library
  - See the [[Developing an Application]] section to package your Flink application with the TensorFlow dependencies.
